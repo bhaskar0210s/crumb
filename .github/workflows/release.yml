@@ -59,7 +59,7 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" Crumb.dmg Crumb.zip Crumb.zip.sig \
             --title "Crumb ${GITHUB_REF_NAME#v}" \
-            --notes "Free and open source, for Macs with Apple silicon running macOS 27 or later. Install it with Homebrew: \`brew install ${{ github.repository_owner }}/tap/crumb\`, or download Crumb.dmg and drag Crumb to Applications. See the README for first-launch steps."
+            --notes "Free and open source, for Macs with Apple silicon running macOS 26 or later. Install it with Homebrew: \`brew install ${{ github.repository_owner }}/tap/crumb\`, or download Crumb.dmg and drag Crumb to Applications. See the README for first-launch steps."
       # The cask in <owner>/homebrew-tap, updated through a deploy key that can write to that repository.
       - name: Update the Homebrew cask
         env:

@@ -45,7 +45,7 @@ updates and how many entries to keep (100 by default).
 
 ## Install
 
-Crumb runs on Macs with Apple silicon, on macOS 27 or later. Install it with Homebrew:
+Crumb runs on Macs with Apple silicon, on macOS 26 or later. Install it with Homebrew:
 
 ```sh
 brew install bhaskar0210s/tap/crumb

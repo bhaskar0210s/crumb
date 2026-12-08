@@ -1,5 +1,5 @@
 APP       := Crumb
-VERSION   := 2.0.1
+VERSION   := 2.1.0
 BUILD     := build
 BUNDLE    := $(BUILD)/$(APP).app
 BINARY    := $(BUNDLE)/Contents/MacOS/$(APP)
@@ -10,7 +10,7 @@ PREFIX    ?= /Applications
 REPOSITORY ?= $(shell git remote get-url origin 2>/dev/null | sed -E 's,^(git@github\.com:|https://github\.com/),,; s,\.git$$,,')
 
 SWIFTC    := swiftc
-MIN_MACOS := 27.0
+MIN_MACOS := 26.0
 TARGET    := -target arm64-apple-macos$(MIN_MACOS) -swift-version 6
 
 CORE_SRC  := $(wildcard Sources/Core/*.swift)
