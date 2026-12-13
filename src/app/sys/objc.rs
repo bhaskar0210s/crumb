@@ -289,6 +289,14 @@ impl Obj {
     pub fn id(&self) -> Id {
         self.0.as_ptr()
     }
+
+    /// Hands the reference to the autorelease pool, for a method that returns the object without
+    /// giving it away: it stays alive until the pool drains.
+    pub fn autorelease(self) -> Id {
+        let id = self.id();
+        core::mem::forget(self);
+        unsafe { msg![id, autorelease] }
+    }
 }
 
 impl Clone for Obj {

@@ -387,6 +387,32 @@ fn draw_tree(view: Id, mut visit: impl FnMut(Id, &str), path: &str) {
     walk(view, path, &mut visit);
 }
 
+/// Asks every view what VoiceOver would ask, as an accessibility client does while the list is open.
+fn ask_tree(view: Id) {
+    unsafe {
+        let _pool = Pool::new();
+        let element: bool = msg![view, isAccessibilityElement];
+        if element {
+            for _ in 0..3 {
+                let _inner = Pool::new();
+                let role: Id = msg![view, accessibilityRole];
+                let label: Id = msg![view, accessibilityLabel];
+                let value: Id = msg![view, accessibilityValue];
+                for object in [role, label, value] {
+                    if !object.is_null() {
+                        let _: Id = msg![object, description];
+                    }
+                }
+            }
+        }
+        let subviews: Id = msg![view, subviews];
+        let count: usize = msg![subviews, count];
+        for i in 0..count {
+            ask_tree(msg![subviews, objectAtIndex: i]);
+        }
+    }
+}
+
 fn window_root(window: Id) -> Id {
     unsafe { msg![window, contentView] }
 }
@@ -737,6 +763,7 @@ fn soak(cycles: usize) -> i32 {
         let draw = || {
             if let Some(panel) = popup.panel_view() {
                 draw_tree(window_root(panel), |_, _| {}, "");
+                ask_tree(window_root(panel));
             }
             if let Some(preview) = popup.preview_panel() {
                 draw_tree(window_root(preview), |_, _| {}, "");

@@ -1,5 +1,5 @@
 APP       := Crumb
-VERSION   := 3.0.0
+VERSION   := 3.0.1
 BUILD     := build
 BUNDLE    := $(BUILD)/$(APP).app
 CONTENTS  := $(BUNDLE)/Contents

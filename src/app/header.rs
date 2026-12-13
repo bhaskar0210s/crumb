@@ -412,11 +412,11 @@ unsafe extern "C" fn accessibility_subrole(_: Id, _: Sel) -> Id {
 unsafe extern "C" fn accessibility_label(view: Id, _: Sel) -> Id {
     let mut label = String::from("Search ");
     label.push_str(&state::<Header>(view).title.borrow());
-    unsafe { msg![ns(&label), autorelease] }
+    ns(&label).autorelease()
 }
 
 unsafe extern "C" fn accessibility_value(view: Id, _: Sel) -> Id {
-    unsafe { msg![ns(&state::<Header>(view).query.borrow()), autorelease] }
+    ns(&state::<Header>(view).query.borrow()).autorelease()
 }
 
 unsafe extern "C" fn draw(view: Id, _: Sel, _: CGRect) {

@@ -430,7 +430,7 @@ unsafe extern "C" fn accessibility_value(view: Id, _: Sel) -> Id {
     if field.recording.get() {
         return nsstr!("Type shortcut");
     }
-    unsafe { msg![ns(&shortcut_name(field.key_code.get(), field.modifiers.get())), autorelease] }
+    ns(&shortcut_name(field.key_code.get(), field.modifiers.get())).autorelease()
 }
 
 unsafe extern "C" fn accessibility_press(view: Id, _: Sel) -> bool {

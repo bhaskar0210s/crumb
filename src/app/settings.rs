@@ -116,7 +116,7 @@ unsafe extern "C" fn toggle_subrole(_: Id, _: Sel) -> Id {
 }
 
 unsafe extern "C" fn toggle_label(view: Id, _: Sel) -> Id {
-    unsafe { msg![ns(state::<Toggle>(view).label), autorelease] }
+    ns(state::<Toggle>(view).label).autorelease()
 }
 
 unsafe extern "C" fn toggle_value(view: Id, _: Sel) -> Id {
