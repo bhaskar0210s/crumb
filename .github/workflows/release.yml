@@ -14,10 +14,10 @@ jobs:
     runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
-      - name: Xcode
+      - name: Toolchain
         run: |
-          xcodebuild -version
-          swiftc --version
+          cargo --version
+          rustc --version
       - name: Unit tests
         run: make test
       # Releases are signed with the project's own certificate, so every version has the same designated

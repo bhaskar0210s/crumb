@@ -10,14 +10,20 @@ jobs:
     runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
-      - name: Xcode
+      - name: Toolchain
         run: |
-          xcodebuild -version
-          swiftc --version
+          cargo --version
+          rustc --version
       - name: Unit tests
         run: make test
       - name: Build
         run: make dmg REPOSITORY="$GITHUB_REPOSITORY"
+      - name: Smoke test (draw every view offscreen from a demo history)
+        run: |
+          make dev
+          build/dev/Crumb.app/Contents/MacOS/Crumb --demo-history "$RUNNER_TEMP/demo"
+          CRUMB_DATA="$RUNNER_TEMP/demo" build/dev/Crumb.app/Contents/MacOS/Crumb --render "$RUNNER_TEMP/render"
+          test -s "$RUNNER_TEMP/render/manifest.txt"
       - name: Package
         run: ditto -c -k --keepParent build/Crumb.app Crumb.zip
       - uses: actions/upload-artifact@v7

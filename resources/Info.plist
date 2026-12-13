@@ -26,6 +26,11 @@
 	<string>__REPOSITORY__</string>
 	<key>CrumbUpdateKey</key>
 	<string>BOAfI2lKFNa/CyGCS2c+nkt7uxGHz/Y1+SZGU5HQ6qiYkxF2h13mpG4Q8Lo4C+CiTS2skpda+FT1BkUkp94uCdQ=</string>
+	<key>LSEnvironment</key>
+	<dict>
+		<key>MallocLargeCache</key>
+		<string>0</string>
+	</dict>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
 	<key>LSMinimumSystemVersion</key>

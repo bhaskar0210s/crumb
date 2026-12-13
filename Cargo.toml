@@ -1,0 +1,40 @@
+[package]
+name = "crumb"
+version = "3.0.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A tiny clipboard history for macOS"
+license = "MIT"
+publish = false
+
+# The history store, fuzzy search and text helpers.
+[lib]
+path = "src/lib.rs"
+doctest = false
+
+# The app; `make` copies it into Crumb.app as Contents/MacOS/Crumb.
+[[bin]]
+name = "crumb-app"
+path = "src/app/main.rs"
+test = false
+
+# `make icon` draws the app icon with this small standalone tool.
+[[example]]
+name = "icon"
+path = "tools/icon.rs"
+test = false
+
+[features]
+# Test hooks for `make dev`: offscreen rendering, a private pasteboard, soaks and click tests.
+dev = []
+
+# Size first: no unwinding, whole-program optimisation, symbols stripped.
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+panic = "abort"
